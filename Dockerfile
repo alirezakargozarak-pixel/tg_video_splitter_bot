@@ -1,15 +1,16 @@
 # syntax=docker/dockerfile:1
-FROM ubuntu:latest
+FROM python:3.11-slim
 
 # set working directory
 WORKDIR /katana
 
+# install system dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
+
 # install bot dependencies
 COPY requirements.txt .
-RUN apt-get update && apt-get install -y python3 
-RUN apt-get -y install python3-pip
-RUN pip install -r requirements.txt
-RUN apt-get -y install ffmpeg
+RUN pip install --no-cache-dir -r requirements.txt
 
 # copy bot files
 COPY . .
